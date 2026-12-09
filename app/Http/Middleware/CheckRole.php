@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\UserRole;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -15,9 +16,17 @@ class CheckRole
             return redirect()->route('login');
         }
 
-        $role = (string) session('user_role');
+        $role = session('user_role');
 
-        if (in_array($role, $roles, true)) {
+        // Pulihkan dari database jika session kosong (misalnya setelah login Remember Me / Google)
+        if ($role === null || $role === '') {
+            $user = Auth::user();
+            $ur = UserRole::where('user_id', $user->user_id)->first();
+            $role = $ur ? (int) $ur->role_id : (in_array($user->role, ['staff', 'admin'], true) ? 1 : 2);
+            session(['user_role' => $role]);
+        }
+
+        if (in_array((string) $role, $roles, true)) {
             return $next($request);
         }
 

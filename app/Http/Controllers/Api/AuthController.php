@@ -175,7 +175,7 @@ class AuthController extends Controller
         return Socialite::driver('google')->redirect();
     }
 
-    public function handleGoogleCallback()
+    public function handleGoogleCallback(Request $request)
     {
         try {
             $googleUser = Socialite::driver('google')->user();
@@ -184,23 +184,32 @@ class AuthController extends Controller
                 ['email' => $googleUser->getEmail()],
                 [
                     'user_id' => 'USR-' . strtoupper(Str::random(10)),
-                    'name' => $googleUser->getName(),
-                    'password_hash' => Hash::make(Str::random(16)),
+                    'name' => $googleUser->getName() ?: explode('@', $googleUser->getEmail())[0],
+                    'password_hash' => Hash::make(Str::random(24)),
                     'role' => 'client',
                 ]
             );
 
-            UserRole::firstOrCreate(
+            $userRole = UserRole::firstOrCreate(
                 ['user_id' => $user->user_id],
-                ['role_id' => 2]
+                ['role_id' => in_array($user->role, ['staff', 'admin'], true) ? 1 : 2]
             );
 
-            Auth::login($user);
-            session(['user_role' => 2]);
+            $roleId = (int) $userRole->role_id;
 
-            return redirect()->route('home')->with('success', 'Berhasil masuk dengan akun Google!');
-        } catch (\Exception $e) {
-            return redirect()->route('login')->withErrors(['msg' => 'Gagal masuk menggunakan Google. Silakan coba lagi.']);
+            Auth::login($user, true);
+            $request->session()->regenerate();
+            session(['user_role' => $roleId]);
+
+            if ($roleId === 1) {
+                return redirect()->intended('/staff/dashboard')->with('success', 'Berhasil masuk dengan akun Google sebagai Staf!');
+            }
+
+            return redirect()->intended('/')->with('success', 'Berhasil masuk dengan akun Google!');
+        } catch (\Throwable $e) {
+            return redirect()->route('login')->withErrors([
+                'email' => 'Autentikasi Google gagal atau dibatalkan. Silakan coba lagi.',
+            ]);
         }
     }
 }
