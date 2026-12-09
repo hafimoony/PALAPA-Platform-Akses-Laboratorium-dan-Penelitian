@@ -13,19 +13,6 @@
         .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
         a { text-decoration: none; }
 
-        /* NAVBAR */
-        .navbar-wrapper { padding: 20px 0; }
-        .navbar { display: flex; align-items: center; justify-content: space-between; background: #EBF3FF; padding: 8px 16px 8px 24px; border-radius: 9999px; }
-        .nav-brand img { height: 42px; width: auto; object-fit: contain; display: block; }
-        .nav-links { display: flex; align-items: center; gap: 8px; }
-        .nav-link { padding: 8px 18px; border-radius: 12px; color: #1e293b; font-size: 14px; font-weight: 500; transition: all .2s; }
-        .nav-link.active { background: #334EAC; color: #fff; font-weight: 600; }
-        .nav-search { position: relative; display: flex; align-items: center; }
-        .nav-search input { background: #DCE8FB; padding: 8px 36px 8px 16px; border-radius: 20px; width: 220px; border: none; outline: none; font-family: inherit; font-size: 13px; color: #334155; }
-        .nav-search i { position: absolute; right: 14px; color: #64748b; font-size: 13px; }
-        .nav-actions { display: flex; align-items: center; gap: 10px; }
-        .icon-btn { width: 36px; height: 36px; border-radius: 50%; background: #091F5B; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-
         /* BREADCRUMB */
         .breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #64748b; margin: 6px 0 28px; }
         .breadcrumb a { color: #64748b; }
@@ -41,7 +28,7 @@
         .badge-blue { background: #EBF3FF; color: #334EAC; }
         .lab-title { font-size: 32px; font-weight: 800; color: #091F5B; line-height: 1.25; margin-bottom: 8px; }
         .lab-location { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #334EAC; }
-        .header-actions { display: flex; gap: 10px; }
+        .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
         .btn-outline { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid #CBD5E1; background: #fff; border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 600; color: #1e293b; cursor: pointer; }
         .btn-outline:hover { border-color: #334EAC; color: #334EAC; }
         .btn-outline.saved i { color: #e11d48; }
@@ -73,7 +60,7 @@
         .tab.active { color: #334EAC; font-weight: 700; border-bottom-color: #334EAC; background: #EEF5FF; border-radius: 8px 8px 0 0; }
         .section { scroll-margin-top: 70px; margin-bottom: 36px; }
         .section-title { font-size: 21px; font-weight: 800; color: #091F5B; margin-bottom: 14px; }
-        .section-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+        .section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
         .section-head .section-title { margin-bottom: 2px; }
         .section-sub { font-size: 12px; color: #64748b; }
         .pill { background: #EBF3FF; color: #334EAC; font-size: 11px; font-weight: 600; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
@@ -115,7 +102,7 @@
 
         /* REVIEWS */
         .review-card { background: #F4F8FF; border: 1px solid #D6E4FA; border-radius: 10px; padding: 14px 18px; margin-bottom: 12px; }
-        .review-top { display: flex; justify-content: space-between; align-items: flex-start; }
+        .review-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
         .review-top strong { font-size: 13px; color: #0f172a; }
         .review-meta { font-size: 10.5px; color: #94a3b8; margin-bottom: 6px; }
         .review-stars { color: #f59e0b; font-size: 11px; letter-spacing: 2px; }
@@ -125,7 +112,7 @@
 
         /* SIDEBAR */
         .sidebar { position: sticky; top: 20px; background: #F4F8FF; border: 1px solid #D6E4FA; border-radius: 16px; padding: 22px; box-shadow: 0 8px 30px rgba(51,78,172,.08); }
-        .side-top { display: flex; justify-content: space-between; align-items: center; }
+        .side-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .side-label { font-size: 11px; font-weight: 600; color: #64748b; letter-spacing: .4px; text-transform: uppercase; }
         .badge-hibah { background: #334EAC; color: #fff; font-size: 9px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
         .side-price { font-size: 30px; font-weight: 800; color: #091F5B; margin: 4px 0 16px; }
@@ -160,7 +147,7 @@
         /* FOOTER */
         .partners-row { display: flex; justify-content: space-between; align-items: center; padding-bottom: 24px; border-bottom: 1px solid #E2E8F0; margin-bottom: 30px; }
         .partners-label { font-size: 11px; font-weight: 700; color: #1e293b; text-transform: uppercase; letter-spacing: .5px; }
-        .partners-list { display: flex; gap: 24px; color: #94a3b8; font-size: 12px; font-weight: 700; }
+        .partners-list { display: flex; gap: 24px; flex-wrap: wrap; color: #94a3b8; font-size: 12px; font-weight: 700; }
         .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-bottom: 30px; }
         .footer-col-title { font-size: 11px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 12px; }
         .footer-links { list-style: none; }
@@ -172,7 +159,6 @@
         @media (max-width: 992px) {
             .detail-layout { grid-template-columns: minmax(0, 1fr); }
             .sidebar { position: static; }
-            .nav-links, .nav-search { display: none; }
             .lab-header { flex-direction: column; align-items: flex-start; }
             .stats-bar { grid-template-columns: repeat(2, 1fr); }
             .gallery { grid-template-columns: 1fr; grid-template-rows: none; }
@@ -183,6 +169,16 @@
             .tabs { overflow-x: auto; }
             .footer-grid { grid-template-columns: repeat(2, 1fr); }
             .partners-row, .footer-bottom { flex-direction: column; gap: 12px; align-items: flex-start; }
+        }
+
+        @media (max-width: 576px) {
+            .container { padding: 0 16px; }
+            .lab-title { font-size: 23px; }
+            .stats-bar { grid-template-columns: 1fr; }
+            .gallery-side { grid-template-columns: 1fr; height: auto; }
+            .gallery-side .g-item { height: 120px; }
+            .side-price { font-size: 24px; }
+            .footer-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -204,7 +200,7 @@
 <div class="container">
 
     <!-- NAVBAR -->
-        @include('partials.navbar')
+    @include('partials.navbar')
 
     <!-- BREADCRUMB -->
     <nav class="breadcrumb" aria-label="breadcrumb">

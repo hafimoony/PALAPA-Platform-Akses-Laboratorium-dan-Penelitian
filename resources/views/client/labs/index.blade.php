@@ -25,88 +25,6 @@
             padding: 0 20px;
         }
 
-        /* --- NAVBAR --- */
-        .navbar-wrapper {
-            padding: 20px 0;
-        }
-        .navbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #EBF3FF;
-            padding: 8px 16px 8px 24px;
-            border-radius: 9999px;
-        }
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-        .nav-brand img {
-            height: 42px;
-            width: auto;
-            object-fit: contain;
-        }
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .nav-link {
-            padding: 8px 18px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: #1e293b;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-        .nav-link.active {
-            background: #334EAC;
-            color: #ffffff;
-            font-weight: 600;
-        }
-        .nav-search {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-        .nav-search input {
-            background: #DCE8FB;
-            padding: 8px 36px 8px 16px;
-            border-radius: 20px;
-            width: 220px;
-            border: none;
-            outline: none;
-            font-family: inherit;
-            font-size: 13px;
-            color: #334155;
-        }
-        .nav-search i {
-            position: absolute;
-            right: 14px;
-            color: #64748b;
-            font-size: 13px;
-        }
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .icon-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: #091F5B;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
         /* --- SEARCH CARD --- */
         .search-card {
             background: #ffffff;
@@ -170,9 +88,11 @@
             cursor: pointer;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
             font-family: inherit;
             transition: background 0.2s;
+            white-space: nowrap;
         }
         .btn-search:hover {
             background: #253a8a;
@@ -216,15 +136,32 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
         }
         .catalog-header-title {
             font-size: 28px;
             font-weight: 700;
             margin-bottom: 8px;
+            line-height: 1.25;
         }
         .catalog-header-desc {
             font-size: 14px;
             color: #cbd5e1;
+            line-height: 1.6;
+        }
+        .btn-panduan {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
         }
         .catalog-grid {
             display: grid;
@@ -296,6 +233,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
             margin-bottom: 6px;
         }
         .lab-institution {
@@ -313,6 +251,7 @@
             display: flex;
             align-items: center;
             gap: 3px;
+            flex-shrink: 0;
         }
         .lab-rating i {
             color: #f59e0b;
@@ -345,6 +284,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             padding-top: 14px;
             border-top: 1px solid #E2E8F0;
         }
@@ -371,9 +311,10 @@
             text-decoration: none;
             font-size: 11px;
             font-weight: 700;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
+            white-space: nowrap;
         }
 
         /* --- FOOTER --- */
@@ -395,6 +336,7 @@
         .partners-list {
             display: flex;
             gap: 24px;
+            flex-wrap: wrap;
             color: #94a3b8;
             font-size: 12px;
             font-weight: 700;
@@ -437,6 +379,77 @@
             font-size: 11px;
             color: #94a3b8;
         }
+
+        /* =========================================================
+           RESPONSIVE KATALOG LAB (TABLET & MOBILE)
+           ========================================================= */
+        @media (max-width: 1024px) {
+            .catalog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .partners-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+            .catalog-header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 24px 20px;
+                border-radius: 16px;
+            }
+            .catalog-header-title {
+                font-size: 22px;
+            }
+            .btn-panduan {
+                width: 100%;
+                justify-content: center;
+            }
+            .search-card {
+                padding: 18px 16px;
+                margin-bottom: 24px;
+            }
+            .search-form {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+            }
+            .form-group,
+            .form-group[style] {
+                width: 100%;
+                flex: none !important;
+            }
+            .btn-search {
+                width: 100%;
+                padding: 12px;
+            }
+            .catalog-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                margin-bottom: 36px;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -453,8 +466,8 @@
                 <p class="catalog-header-desc">Eksplorasi fasilitas riset terstandarisasi yang siap digunakan untuk menunjang penelitian Anda.</p>
             </div>
             <!-- Tombol jalan pintas menuju pusat bantuan -->
-            <div>
-                <a href="{{ url('/pusat-bantuan') }}" style="background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 10px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; backdrop-filter: blur(5px);">
+            <div style="width: 100%; max-width: fit-content;">
+                <a href="{{ url('/pusat-bantuan') }}" class="btn-panduan">
                     <i class="fa-solid fa-circle-question"></i> Panduan Reservasi
                 </a>
             </div>

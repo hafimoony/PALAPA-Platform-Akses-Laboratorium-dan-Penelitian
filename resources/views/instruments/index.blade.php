@@ -41,6 +41,42 @@
         border-top: 1px solid #F1F5F9; padding-top: 14px;
     }
     .inst-price { font-size: 15px; font-weight: 800; color: #334EAC; }
+
+    /* =========================================================
+       RESPONSIVE KATALOG INSTRUMEN (MOBILE & TABLET <= 768px)
+       ========================================================= */
+    @media (max-width: 768px) {
+        .filter-card {
+            padding: 14px 16px;
+        }
+        .filter-form {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .filter-input,
+        .filter-select,
+        .filter-form .btn {
+            width: 100%;
+            min-width: 0;
+            justify-content: center;
+        }
+        .inst-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+        .inst-card {
+            padding: 18px;
+        }
+        .inst-footer {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+        .inst-footer .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
 </style>
 @endpush
 
@@ -75,7 +111,7 @@
         @forelse ($equipments as $eq)
             <div class="inst-card">
                 <div>
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                         <span class="inst-badge {{ $eq->status === 'available' ? 'status-available' : 'status-maintenance' }}">
                             {{ $eq->status === 'available' ? 'Tersedia (' . $eq->quantity_total . ' Unit)' : 'Maintenance' }}
                         </span>
