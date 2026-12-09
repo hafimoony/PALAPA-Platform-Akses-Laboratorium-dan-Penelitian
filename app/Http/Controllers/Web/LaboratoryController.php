@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Models\Laboratory;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 class LaboratoryController extends Controller
@@ -19,6 +20,7 @@ class LaboratoryController extends Controller
 
     public function index(Request $request)
     {
+        $likeOp           = DB::connection()->getDriverName() === 'pgsql' ? 'ilike' : 'like';
         $hasCampusNameCol = Schema::hasColumn('laboratories', 'campus_name');
         $hasAddressCol    = Schema::hasColumn('laboratories', 'address_description');
 
@@ -26,52 +28,52 @@ class LaboratoryController extends Controller
 
         // 1. Filter Pencarian Umum
         if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search, $hasCampusNameCol) {
-                $q->where('lab_name', 'like', '%' . $search . '%')
-                  ->orWhere('faculty', 'like', '%' . $search . '%')
-                  ->orWhere('category', 'like', '%' . $search . '%')
-                  ->orWhereHas('campus', function ($c) use ($search) {
-                      $c->where('campus_name', 'like', '%' . $search . '%')
-                        ->orWhere('institution_name', 'like', '%' . $search . '%');
+            $search = trim($request->search);
+            $query->where(function ($q) use ($search, $likeOp, $hasCampusNameCol) {
+                $q->where('lab_name', $likeOp, '%' . $search . '%')
+                  ->orWhere('faculty', $likeOp, '%' . $search . '%')
+                  ->orWhere('category', $likeOp, '%' . $search . '%')
+                  ->orWhereHas('campus', function ($c) use ($search, $likeOp) {
+                      $c->where('campus_name', $likeOp, '%' . $search . '%')
+                        ->orWhere('institution_name', $likeOp, '%' . $search . '%');
                   });
 
                 if ($hasCampusNameCol) {
-                    $q->orWhere('campus_name', 'like', '%' . $search . '%');
+                    $q->orWhere('campus_name', $likeOp, '%' . $search . '%');
                 }
             });
         }
 
         // 2. Filter Lokasi / Kampus
         if ($request->filled('location')) {
-            $location = $request->location;
-            $query->where(function ($q) use ($location, $hasCampusNameCol, $hasAddressCol) {
-                $q->where('lab_name', 'like', '%' . $location . '%')
-                  ->orWhereHas('campus', function ($c) use ($location) {
-                      $c->where('campus_name', 'like', '%' . $location . '%')
-                        ->orWhere('institution_name', 'like', '%' . $location . '%')
-                        ->orWhere('address', 'like', '%' . $location . '%');
+            $location = trim($request->location);
+            $query->where(function ($q) use ($location, $likeOp, $hasCampusNameCol, $hasAddressCol) {
+                $q->where('lab_name', $likeOp, '%' . $location . '%')
+                  ->orWhereHas('campus', function ($c) use ($location, $likeOp) {
+                      $c->where('campus_name', $likeOp, '%' . $location . '%')
+                        ->orWhere('institution_name', $likeOp, '%' . $location . '%')
+                        ->orWhere('address', $likeOp, '%' . $location . '%');
                   });
 
                 if ($hasCampusNameCol) {
-                    $q->orWhere('campus_name', 'like', '%' . $location . '%');
+                    $q->orWhere('campus_name', $likeOp, '%' . $location . '%');
                 }
                 if ($hasAddressCol) {
-                    $q->orWhere('address_description', 'like', '%' . $location . '%');
+                    $q->orWhere('address_description', $likeOp, '%' . $location . '%');
                 }
             });
         }
 
         // 3. Filter Instrumen / Bidang
         if ($request->filled('equipment')) {
-            $equipment = $request->equipment;
-            $query->where(function ($q) use ($equipment) {
-                $q->where('category', 'like', '%' . $equipment . '%')
-                  ->orWhere('lab_name', 'like', '%' . $equipment . '%')
-                  ->orWhere('faculty', 'like', '%' . $equipment . '%')
-                  ->orWhereHas('equipments', function ($eq) use ($equipment) {
-                      $eq->where('equipment_name', 'like', '%' . $equipment . '%')
-                         ->orWhere('brand_model', 'like', '%' . $equipment . '%');
+            $equipment = trim($request->equipment);
+            $query->where(function ($q) use ($equipment, $likeOp) {
+                $q->where('category', $likeOp, '%' . $equipment . '%')
+                  ->orWhere('lab_name', $likeOp, '%' . $equipment . '%')
+                  ->orWhere('faculty', $likeOp, '%' . $equipment . '%')
+                  ->orWhereHas('equipments', function ($eq) use ($equipment, $likeOp) {
+                      $eq->where('equipment_name', $likeOp, '%' . $equipment . '%')
+                         ->orWhere('brand_model', $likeOp, '%' . $equipment . '%');
                   });
             });
         }
@@ -83,12 +85,12 @@ class LaboratoryController extends Controller
 
         // 5. Filter Kategori Riset
         if ($request->filled('category') && $request->category !== 'all') {
-            $query->where('category', 'like', '%' . $request->category . '%');
+            $query->where('category', $likeOp, '%' . trim($request->category) . '%');
         }
 
         // 6. Filter Tag Cepat
         if ($request->filled('filter')) {
-            $filter = $request->filter;
+            $filter = trim($request->filter);
 
             if ($filter === 'Tersedia Hari Ini') {
                 $query->whereDoesntHave('bookings', function ($b) {
@@ -97,11 +99,11 @@ class LaboratoryController extends Controller
                       ->whereIn('status', ['approved', 'paid_confirmed', 'locked_unpaid']);
                 });
             } elseif (!in_array($filter, ['Didampingi Teknisi', 'Akreditasi KAN'], true)) {
-                $query->where(function ($q) use ($filter) {
-                    $q->where('category', 'like', '%' . $filter . '%')
-                      ->orWhere('lab_name', 'like', '%' . $filter . '%')
-                      ->orWhereHas('equipments', function ($eq) use ($filter) {
-                          $eq->where('equipment_name', 'like', '%' . $filter . '%');
+                $query->where(function ($q) use ($filter, $likeOp) {
+                    $q->where('category', $likeOp, '%' . $filter . '%')
+                      ->orWhere('lab_name', $likeOp, '%' . $filter . '%')
+                      ->orWhereHas('equipments', function ($eq) use ($filter, $likeOp) {
+                          $eq->where('equipment_name', $likeOp, '%' . $filter . '%');
                       });
                 });
             }
