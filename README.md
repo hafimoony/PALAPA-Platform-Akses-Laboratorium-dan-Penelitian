@@ -47,3 +47,16 @@ php artisan key:generate
 php artisan migrate
 php artisan db:seed
 php artisan serve
+
+## Production Deployment (cPanel & PostgreSQL)
+
+Aplikasi PALAPA telah dideploy ke server produksi berbasis cPanel dan terintegrasi dengan database PostgreSQL.
+
+- Live Production URL: [PALAPA Web Application (palapa-web.my.id)](https://palapa-web.my.id)
+- Server & Runtime Environment:
+  - Hosting: cPanel Production Server (`APP_ENV=production`, `APP_DEBUG=false`)
+  - Database: PostgreSQL (dioptimalkan dengan operator `ILIKE` untuk pencarian katalog laboratorium dan instrumen secara case-insensitive)
+- Konfigurasi & Optimasi Produksi:
+  - Penyesuaian struktur direktori `public/` dan konfigurasi environment produksi.
+  - Aktivasi symbolic link penyimpanan (`php artisan storage:link`) untuk manajemen unggahan proposal reservasi.
+  - Kompilasi dan pembersihan cache konfigurasi, routing, serta Blade view melalui `php artisan optimize`.
