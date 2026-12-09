@@ -138,25 +138,27 @@
             padding: 14px 0;
         }
         .navbar {
-            border-radius: 20px;
-            padding: 10px 16px;
-            flex-wrap: wrap;
+            border-radius: 20px !important;
+            padding: 12px 16px !important;
+            flex-wrap: wrap !important;
         }
         .nav-toggle {
-            display: flex;
+            display: flex !important;
+            margin-left: auto;
         }
         .nav-collapse {
             display: none;
             flex-direction: column;
             align-items: stretch;
-            width: 100%;
+            flex-basis: 100%;
+            width: 100% !important;
             padding-top: 12px;
-            margin-top: 8px;
+            margin-top: 10px;
             border-top: 1px solid #D3E3FD;
             gap: 10px;
         }
         .nav-collapse.show {
-            display: flex;
+            display: flex !important;
         }
         .nav-links {
             flex-direction: column;
