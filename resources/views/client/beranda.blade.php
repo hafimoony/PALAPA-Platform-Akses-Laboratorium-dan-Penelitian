@@ -126,8 +126,6 @@
             line-height: 1.18;
             letter-spacing: -0.5px;
             margin-bottom: 16px;
-
-            /* Gradasi Warna Biru Gelap ke Biru PALAPA */
             background: linear-gradient(135deg, #182840 0%, #334EAC 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -142,6 +140,7 @@
             border-radius: 16px;
             overflow: hidden;
             box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            flex-shrink: 0;
         }
         .hero-image {
             width: 440px;
@@ -221,6 +220,7 @@
             gap: 8px;
             font-family: inherit;
             transition: background 0.2s;
+            white-space: nowrap;
         }
         .btn-search:hover {
             background: #253a8a;
@@ -273,6 +273,7 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
+            gap: 12px;
         }
         .section-title {
             font-size: 22px;
@@ -292,6 +293,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
+            white-space: nowrap;
         }
 
         /* --- CATALOG GRID --- */
@@ -409,6 +411,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             padding-top: 14px;
             border-top: 1px solid #E2E8F0;
         }
@@ -438,6 +441,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
+            white-space: nowrap;
         }
 
         /* --- MAP SECTION --- */
@@ -453,6 +457,7 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
+            gap: 14px;
             margin-bottom: 16px;
             padding-bottom: 14px;
             border-bottom: 1px solid #E2E8F0;
@@ -460,6 +465,7 @@
         .region-tabs {
             display: flex;
             gap: 6px;
+            flex-wrap: wrap;
         }
         .region-btn {
             padding: 6px 14px;
@@ -470,6 +476,7 @@
             color: #475569;
             border: none;
             cursor: pointer;
+            text-decoration: none;
             transition: all 0.2s;
         }
         .region-btn.active {
@@ -477,8 +484,6 @@
             color: #ffffff;
             font-weight: 600;
         }
-
-        /* UBAH BAGIAN INI: Wadah Peta Leaflet */
         #map-container {
             width: 100%;
             height: 380px;
@@ -502,8 +507,6 @@
             backdrop-filter: blur(4px);
             z-index: 1000;
         }
-
-        /* Custom Popup Leaflet agar serasi dengan UI Palapa */
         .leaflet-popup-content-wrapper {
             border-radius: 12px;
             font-family: 'Poppins', sans-serif;
@@ -519,6 +522,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
             margin-bottom: 50px;
             box-shadow: 0 4px 15px rgba(51, 78, 172, 0.15);
         }
@@ -639,6 +643,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
             padding-bottom: 24px;
             border-bottom: 1px solid #E2E8F0;
             margin-bottom: 30px;
@@ -653,11 +658,11 @@
         .partners-list {
             display: flex;
             gap: 24px;
+            flex-wrap: wrap;
             color: #94a3b8;
             font-size: 12px;
             font-weight: 700;
         }
-
         .footer-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -686,7 +691,6 @@
         .footer-links a:hover {
             color: #334EAC;
         }
-
         .footer-bottom {
             padding: 20px 0 30px 0;
             border-top: 1px solid #E2E8F0;
@@ -694,6 +698,146 @@
             justify-content: space-between;
             font-size: 11px;
             color: #94a3b8;
+        }
+
+        /* =========================================================
+           RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+           ========================================================= */
+        @media (max-width: 1024px) {
+            .hero {
+                gap: 24px;
+            }
+            .hero-title {
+                font-size: 36px;
+            }
+            .hero-image {
+                width: 360px;
+                height: 240px;
+            }
+            .catalog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            /* Hero Section */
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px 0 24px 0;
+                gap: 20px;
+            }
+            .hero-content {
+                max-width: 100%;
+            }
+            .hero-title {
+                font-size: 28px;
+                line-height: 1.25;
+            }
+            .hero-title br {
+                display: none;
+            }
+            .hero-desc {
+                font-size: 14px;
+            }
+            .hero-image-wrapper,
+            .hero-image {
+                width: 100%;
+                height: 210px;
+            }
+
+            /* Search Form */
+            .search-card {
+                padding: 18px;
+                margin-bottom: 32px;
+            }
+            .search-form {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .form-group {
+                flex: 1 !important;
+                width: 100%;
+            }
+            .btn-search {
+                width: 100%;
+                justify-content: center;
+                padding: 12px;
+            }
+
+            /* Section & Katalog */
+            .section-title-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .section-title {
+                font-size: 19px;
+            }
+            .catalog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Peta */
+            .map-card {
+                padding: 16px;
+            }
+            .map-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            #map-container {
+                height: 280px;
+            }
+            .map-stat-badge {
+                position: static;
+                margin-top: 10px;
+                justify-content: center;
+            }
+
+            /* Banner, Kategori, Steps, & Footer */
+            .grant-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+            }
+            .btn-grant {
+                width: 100%;
+                text-align: center;
+            }
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            .partners-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
         }
     </style>
 </head>
