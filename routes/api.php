@@ -19,6 +19,46 @@ use App\Http\Controllers\Api\IncidentRefundController;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
+// Webhook Notifikasi Pembayaran Midtrans
+Route::post('/midtrans/callback', function (\Illuminate\Http\Request $request) {
+    $serverKey    = (string) config('services.midtrans.server_key');
+    $orderId      = (string) $request->input('order_id');
+    $statusCode   = (string) $request->input('status_code');
+    $grossAmount  = (string) $request->input('gross_amount');
+    $signatureKey = (string) $request->input('signature_key');
+
+    // Validasi signature SHA-512 resmi Midtrans
+    $expectedSignature = hash('sha512', $orderId . $statusCode . $grossAmount . $serverKey);
+    if (!hash_equals($expectedSignature, $signatureKey)) {
+        return response()->json(['message' => 'Invalid signature'], 403);
+    }
+
+    $booking = \App\Models\Booking::with('invoice')->where('booking_code', $orderId)->first();
+    if (!$booking || !$booking->invoice) {
+        return response()->json(['message' => 'Order not found'], 404);
+    }
+
+    $trxStatus   = (string) $request->input('transaction_status');
+    $fraudStatus = (string) $request->input('fraud_status', 'accept');
+
+    if (in_array($trxStatus, ['settlement', 'capture'], true) && $fraudStatus === 'accept') {
+        \Illuminate\Support\Facades\DB::transaction(function () use ($booking) {
+            \App\Models\Payment::where('invoice_id', $booking->invoice->invoice_id)
+                ->whereNull('paid_at')
+                ->update(['paid_at' => now()]);
+            $booking->invoice->update(['payment_status' => 'paid_successful']);
+            $booking->update(['status' => 'paid_confirmed']);
+        });
+    } elseif (in_array($trxStatus, ['expire', 'cancel', 'deny'], true)) {
+        \Illuminate\Support\Facades\DB::transaction(function () use ($booking) {
+            $booking->invoice->update(['payment_status' => 'expired']);
+            $booking->update(['status' => 'cancelled']);
+        });
+    }
+
+    return response()->json(['status' => 'ok']);
+});
+
 // Endpoint API Laboratorium (Menggunakan alias ApiLaboratoryController)
 Route::get('/labs', [ApiLaboratoryController::class, 'index']);
 Route::get('/labs/{id}', [ApiLaboratoryController::class, 'show']);
